@@ -1,51 +1,53 @@
-# readable README
+# Readable
 
-This is the README for your extension "readable". After writing up a brief description, we recommend including the following sections.
+読みにくいログ文字列(エスケープされた `\n`、`\uXXXX` のようなUnicodeエスケープ、Base64、URLエンコード、JSON/Pythonのdict/Rubyのhash表現など)を、選択して右クリックするだけで読みやすくするVSCode拡張です。
 
-## Features
+## 使い方
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+エディタ上で対象の文字列を選択し、右クリックメニューから以下のいずれかを実行します。
 
-For example if there is an image subfolder under your extension project workspace:
+- **Readable: Format**
+- **Readable: Decode / Convert**
 
-\!\[feature X\]\(images/feature-x.png\)
+## Features (仕様)
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+### Readable: Format
+
+選択したテキストを、以下のフォーマットとして解釈できた場合に整形し、選択範囲そのものを書き換えます。
+
+- JSON
+- Pythonのdict / listリテラル(`'`によるクォート、`None` / `True` / `False` を含む)
+- Rubyのhashリテラル(`{key: v}` / `{"k" => v}`、シンボル、`nil` を含む)
+
+パースは上記の順に試行し、最初に成功した形式で2スペースインデントに整形します。すべて失敗した場合はエラー通知を表示するのみで、選択範囲は変更しません。
+
+### Readable: Decode / Convert
+
+選択したテキストに対して以下の変換を常にすべて試み、結果を新しい読み取り専用タブにセクションごとに並べて表示します(このタブは編集不可で、閉じる際の保存確認は出ません)。
+
+1. バックスラッシュエスケープの解除(`\n` `\t` `\r` `\"` `\\` `\uXXXX` `\xXX` など)
+2. Base64デコード
+3. URLデコード(パーセントエンコーディング)
+
+デコードに失敗した項目についても、失敗した旨を明記した上でセクション自体は表示します(バイナリ等でどうしても表示できない場合を除く)。
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+なし。
 
 ## Extension Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
-
-For example:
-
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+現時点では設定項目はありません。
 
 ## Known Issues
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+- Pythonリテラル / Rubyハッシュのパーサは簡易実装のため、複雑なネストやエッジケースを網羅しない可能性があります。
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
+### 0.0.1
 
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
+プロジェクトの雛形のみ(機能未実装)。
 
 ---
 
@@ -55,17 +57,7 @@ Ensure that you've read through the extensions guidelines and follow the best pr
 
 * [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
 
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
 ## For more information
 
 * [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
 * [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
