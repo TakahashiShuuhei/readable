@@ -14,10 +14,28 @@
   "contributes": {
     "commands": [
       {
-        "command": "readable.helloWorld",
-        "title": "Hello World"
+        "command": "readable.format",
+        "title": "Readable: Format"
+      },
+      {
+        "command": "readable.decodeConvert",
+        "title": "Readable: Decode / Convert"
       }
-    ]
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "readable.format",
+          "when": "editorHasSelection",
+          "group": "readable@1"
+        },
+        {
+          "command": "readable.decodeConvert",
+          "when": "editorHasSelection",
+          "group": "readable@2"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",

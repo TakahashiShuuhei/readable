@@ -1,0 +1,36 @@
+# Readable 動作確認用サンプル
+# 各行の "対象" 部分だけを選択して右クリック → Readable: Format / Readable: Decode / Convert を試す
+
+## --- Readable: Format 用 (選択部分をその場で書き換え) ---
+
+# JSON
+{"user": "alice", "roles": ["admin", "user"], "active": true, "meta": null, "score": 12.5}
+
+# Python dict/list リテラル
+{'name': 'bob', 'age': 30, 'tags': ['x', 'y'], 'active': True, 'note': None}
+
+# Ruby hash (シンボル省略記法)
+{name: "carol", age: 25, active: true, note: nil, status: :ok}
+
+# Ruby hash (hash rocket 記法)
+{:status => "ok", "count" => 3, "items" => [1, 2, 3]}
+
+# パースできず失敗するはずの入力 (エラー通知が出ることを確認)
+this is not any kind of structured literal
+
+## --- Readable: Decode / Convert 用 (選択部分は別タブに結果表示) ---
+
+# バックスラッシュエスケープ
+Hello\nWorld\tTabbed\tcafé\temoji:😀
+
+# Base64
+SGVsbG8sIHdvcmxkIQ==
+
+# URL エンコード
+hello%20world%21%20caf%C3%A9
+
+# 3種類とも部分的に反応する複合ログ行っぽい例
+2026-07-04T12:00:00Z INFO payload=SGVsbG8sIHdvcmxkIQ%3D%3D%0A message=\"caf\\u00e9\\nnext%20line\"
+
+# どれもほぼ意味のある変換にならないはずの入力 (各セクションが failed 表示になることを確認)
+just a plain sentence with no encoding at all
